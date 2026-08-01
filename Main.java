@@ -38,7 +38,8 @@ public class Main{
             System.out.println("3. Withdraw");
             System.out.println("4. Check Balance");
             System.out.println("5. Display Accounts");
-            System.out.println("6. Exit");
+            System.out.println("6. Delete Account");
+            System.out.println("7. Exit");
 
 
             System.out.print("Enter Choice: ");
@@ -61,6 +62,9 @@ public class Main{
                     displayAccounts();
                     break;
                 case 6:
+                    deleteAccount();
+                    break;
+                case 7:
                     System.out.println("Thank you!");
                     System.exit(0);
                 default:
@@ -155,4 +159,17 @@ public class Main{
             }
         }
     }
+    static void deleteAccount() {
+        System.out.print("Enter Account Number: ");
+        int number = sc.nextInt();
+
+       BankAccount account = searchAccount(number);
+        if (account != null) {
+            accounts.remove(account);
+            System.out.println("Account Deleted Successfully!");
+        }   
+        else {
+            System.out.println("Account Not Found!");
+        }
+     }
 }
