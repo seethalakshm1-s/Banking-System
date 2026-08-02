@@ -116,26 +116,30 @@ public class Main{
         }
     }
     static void withdrawMoney() {
-        System.out.print("Enter Account Number: ");
-        int number = sc.nextInt();
-        
-        BankAccount account = searchAccount(number);
-        if(account != null) {
-            System.out.print("Enter Amount: ");
-            double amount = sc.nextDouble();
+    System.out.print("Enter Account Number: ");
+    int number = sc.nextInt();
 
-            if(amount <= account.balance) {
-                account.balance -= amount;
-                System.out.println( "Withdrawal Successful!");
-            }
-            else {
-                  System.out.println( "Insufficient Balance!");
-            }
+    BankAccount account = searchAccount(number);
+
+    if (account != null) {
+        System.out.print("Enter Amount: ");
+        double amount = sc.nextDouble();
+
+        if (amount <= 0) {
+            System.out.println("Withdrawal amount must be greater than 0!");
+        }
+        else if (amount > account.balance) {
+            System.out.println("Insufficient Balance!");
         }
         else {
-             System.out.println( "Account Not Found!");
+            account.balance -= amount;
+            System.out.println("Withdrawal Successful!");
         }
     }
+    else {
+        System.out.println("Account Not Found!");
+    }
+}
     static void checkBalance() {
         System.out.print("Enter Account Number: ");
         int number = sc.nextInt();
