@@ -39,7 +39,8 @@ public class Main{
             System.out.println("4. Check Balance");
             System.out.println("5. Display Accounts");
             System.out.println("6. Delete Account");
-            System.out.println("7. Exit");
+            System.out.println("7. Transfer Money");
+            System.out.println("8. Exit");
 
 
             System.out.print("Enter Choice: ");
@@ -65,6 +66,10 @@ public class Main{
                     deleteAccount();
                     break;
                 case 7:
+                    transferMoney();
+                    break;
+
+                case 8:
                     System.out.println("Thank you!");
                     System.exit(0);
                 default:
@@ -138,6 +143,41 @@ public class Main{
     }
     else {
         System.out.println("Account Not Found!");
+    }
+}
+    static void transferMoney() {
+
+    System.out.print("Enter Sender Account Number: ");
+    int senderNo = sc.nextInt();
+
+    System.out.print("Enter Receiver Account Number: ");
+    int receiverNo = sc.nextInt();
+
+    
+    if (senderNo == receiverNo) {
+        System.out.println("Sender and Receiver accounts cannot be the same!");
+        return;
+    }
+
+    BankAccount sender = searchAccount(senderNo);
+    BankAccount receiver = searchAccount(receiverNo);
+
+    if (sender == null || receiver == null) {
+        System.out.println("One or both accounts not found!");
+        return;
+    }
+
+    System.out.print("Enter Amount: ");
+    double amount = sc.nextDouble();
+
+    if (amount <= 0) {
+        System.out.println("Invalid Amount!");
+    } else if (sender.balance < amount) {
+        System.out.println("Insufficient Balance!");
+    } else {
+        sender.balance -= amount;
+        receiver.balance += amount;
+        System.out.println("Money Transferred Successfully!");
     }
 }
     static void checkBalance() {
